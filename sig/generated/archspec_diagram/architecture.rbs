@@ -116,20 +116,20 @@ module ArchspecDiagram
       def drawn_as_links_only?: () -> bool
     end
 
-    # : (String | Pathname path) -> Architecture
-    def self.load: (String | Pathname path) -> Architecture
+    # : (String path) -> Architecture
+    def self.load: (String path) -> Architecture
 
-    # : (String | Symbol name) -> Architecture
-    def focus: (String | Symbol name) -> Architecture
+    # : (Symbol name) -> Architecture
+    def focus: (Symbol name) -> Architecture
 
-    # : (String | Pathname path) -> String
-    def self.resolve: (String | Pathname path) -> String
+    # : (String path) -> String
+    def self.resolve: (String path) -> String
 
-    # : (String file, String | Pathname path) -> String
-    def self.read: (String file, String | Pathname path) -> String
+    # : (String file, String path) -> String
+    def self.read: (String file, String path) -> String
 
-    # : (ArchSpec::Definition definition, String source, String file, String | Pathname path) -> void
-    def self.evaluate: (ArchSpec::Definition definition, String source, String file, String | Pathname path) -> void
+    # : (ArchSpec::Definition definition, String source, String file, String path) -> void
+    def self.evaluate: (ArchSpec::Definition definition, String source, String file, String path) -> void
 
     # : (Hash[Symbol, Component] components, Array[Clause] clauses) -> void
     def self.add_undeclared: (Hash[Symbol, Component] components, Array[Clause] clauses) -> void

@@ -68,7 +68,7 @@ module ArchspecDiagram
       def drawn_as_links_only? = summary.nil?
     end
 
-    #: (String | Pathname path) -> Architecture
+    #: (String path) -> Architecture
     def self.load(path)
       file = resolve(path)
       source = read(file, path)
@@ -87,9 +87,8 @@ module ArchspecDiagram
       new(title: File.basename(File.dirname(File.expand_path(file))), components:, clauses:)
     end
 
-    #: (String | Symbol name) -> Architecture
+    #: (Symbol name) -> Architecture
     def focus(name)
-      name = name.to_sym
       unless components.key?(name)
         raise Error, "unknown component #{name.inspect} (known: #{components.keys.join(', ')})"
       end
@@ -109,8 +108,10 @@ module ArchspecDiagram
       with(components: components.slice(*keep), clauses: kept_clauses)
     end
 
-    #: (String | Pathname path) -> String
+    #: (String path) -> String
     def self.resolve(path)
+      # render is typed String, but a Pathname works today; instance_eval
+      # needs the file name as a String.
       path = path.to_s
       file = File.directory?(path) ? File.join(path, "Archspec.rb") : path
       unless File.file?(file)
@@ -120,14 +121,14 @@ module ArchspecDiagram
       file
     end
 
-    #: (String file, String | Pathname path) -> String
+    #: (String file, String path) -> String
     def self.read(file, path)
       File.read(file, encoding: "UTF-8")
     rescue SystemCallError => e
       raise Error, "could not load #{path}: #{SystemCallError.new(e.errno).message}"
     end
 
-    #: (ArchSpec::Definition definition, String source, String file, String | Pathname path) -> void
+    #: (ArchSpec::Definition definition, String source, String file, String path) -> void
     def self.evaluate(definition, source, file, path)
       definition.instance_eval(source, file)
       return unless definition.component_specs.empty? && definition.rules.empty?
