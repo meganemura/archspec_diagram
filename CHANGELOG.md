@@ -7,6 +7,7 @@
 - Each property test stores its failing case under `.hegel/`, keyed by test name, so rerunning a failed test locally replays the same counterexample.
 - CI also runs on pushes to the `queue` branch.
 - The gem ships RBS signatures in `sig/generated/`, written by rbs-inline from the type comments in `lib/` and checked with Steep in CI.
+- The signature of `ArchspecDiagram::CLI.start` takes any `out:` and `err:` that answer `puts` and `write`, such as a `StringIO`, instead of only an `IO`.
 
 ## [0.1.0]
 

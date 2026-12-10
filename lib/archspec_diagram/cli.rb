@@ -8,7 +8,15 @@ module ArchspecDiagram
   # Exit 0 on success, 1 for a config or I/O problem, 2 for a usage error.
   # Every failure prints one line to stderr and never a backtrace.
   module CLI
-    #: (Array[String] argv, ?out: IO, ?err: IO) -> Integer
+    # Any stream that takes puts and write, so a caller can capture the output
+    # in a StringIO.
+    # @rbs!
+    #   interface _Output
+    #     def puts: (*untyped) -> untyped
+    #     def write: (*_ToS) -> Integer
+    #   end
+
+    #: (Array[String] argv, ?out: _Output, ?err: _Output) -> Integer
     def self.start(argv, out: $stdout, err: $stderr)
       options = {} #: Hash[Symbol, String]
       output = nil #: String?
@@ -42,7 +50,7 @@ module ArchspecDiagram
       1
     end
 
-    #: (IO err, String message) -> Integer
+    #: (_Output err, String message) -> Integer
     def self.usage_error(err, message)
       err.puts "archspec_diagram: #{message}"
       2

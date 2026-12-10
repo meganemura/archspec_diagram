@@ -6,11 +6,17 @@ module ArchspecDiagram
   # Exit 0 on success, 1 for a config or I/O problem, 2 for a usage error.
   # Every failure prints one line to stderr and never a backtrace.
   module CLI
-    # : (Array[String] argv, ?out: IO, ?err: IO) -> Integer
-    def self.start: (Array[String] argv, ?out: IO, ?err: IO) -> Integer
+    interface _Output
+      def puts: (*untyped) -> untyped
 
-    # : (IO err, String message) -> Integer
-    def self.usage_error: (IO err, String message) -> Integer
+      def write: (*_ToS) -> Integer
+    end
+
+    # : (Array[String] argv, ?out: _Output, ?err: _Output) -> Integer
+    def self.start: (Array[String] argv, ?out: _Output, ?err: _Output) -> Integer
+
+    # : (_Output err, String message) -> Integer
+    def self.usage_error: (_Output err, String message) -> Integer
 
     # : (String path, String content) -> void
     def self.write_atomically: (String path, String content) -> void
