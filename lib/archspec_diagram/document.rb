@@ -6,7 +6,15 @@ module ArchspecDiagram
   class Document
     MERMAID_JS = "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs" #: String
 
-    #: (Flowchart flowchart, Options options, title: String) -> void
+    # Flowchart escapes every backtick, so only a stand-in can test the fence
+    # that grows past backticks in the diagram.
+    # @rbs!
+    #   interface _Diagram
+    #     def to_s: () -> String
+    #     def legend: () -> Array[[String, String]]
+    #   end
+
+    #: (_Diagram flowchart, Options options, title: String) -> void
     def initialize(flowchart, options, title:)
       @flowchart = flowchart
       @options = options

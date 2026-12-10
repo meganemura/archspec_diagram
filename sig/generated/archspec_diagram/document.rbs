@@ -4,8 +4,14 @@ module ArchspecDiagram
   class Document
     MERMAID_JS: String
 
-    # : (Flowchart flowchart, Options options, title: String) -> void
-    def initialize: (Flowchart flowchart, Options options, title: String) -> void
+    interface _Diagram
+      def to_s: () -> String
+
+      def legend: () -> Array[[ String, String ]]
+    end
+
+    # : (_Diagram flowchart, Options options, title: String) -> void
+    def initialize: (_Diagram flowchart, Options options, title: String) -> void
 
     # : () -> String
     def to_s: () -> String
