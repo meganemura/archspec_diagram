@@ -127,3 +127,7 @@ The golden diagrams in `test/golden` come from the Archspec.rb files of archspec
 ## License
 
 MIT.
+
+---
+
+[Japanese](README.ja.md)
