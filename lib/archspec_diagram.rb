@@ -54,7 +54,7 @@ module ArchspecDiagram
   # and returns the diagram as a String. Raises Error with a one-line message
   # for every user-caused failure: bad options, unreadable or broken config,
   # unknown focus component.
-  #: (?String path, **untyped options) -> String
+  #: (?(String | Pathname) path, **untyped options) -> String
   def self.render(path = "Archspec.rb", **options)
     opts = Options.new(**options)
     architecture = Architecture.load(path)

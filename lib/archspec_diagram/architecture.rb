@@ -68,8 +68,10 @@ module ArchspecDiagram
       def drawn_as_links_only? = summary.nil?
     end
 
-    #: (String path) -> Architecture
+    #: (String | Pathname path) -> Architecture
     def self.load(path)
+      # instance_eval needs a String for the source file name.
+      path = path.to_s
       file = resolve(path)
       source = read(file, path)
       ledger = Ledger.new
@@ -110,9 +112,6 @@ module ArchspecDiagram
 
     #: (String path) -> String
     def self.resolve(path)
-      # render is typed String, but a Pathname works today; instance_eval
-      # needs the file name as a String.
-      path = path.to_s
       file = File.directory?(path) ? File.join(path, "Archspec.rb") : path
       unless File.file?(file)
         raise Error, "could not load #{path}: #{File.directory?(path) ? 'no Archspec.rb in that directory' : 'no such file'}"

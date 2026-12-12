@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- The signature of `ArchspecDiagram.render` accepts a `Pathname` for a file or directory, matching Ruby.
+- The gem ships the ArchSpec type names its signatures reference so consumers can load them without the development stubs.
+
 - The generated RBS now marks `CLI.usage_error` and `CLI.write_atomically` private as in Ruby.
 
 - Property tests with hegeltest for label escaping and for the node and edge structure of a rendered diagram. They run on Ruby 3.4 and later and skip on older Rubies.

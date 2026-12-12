@@ -1,0 +1,12 @@
+# archspec 1.x ships no signatures. These names occur in the diagram
+# gem's signatures, so a consumer needs them even without sig-deps/.
+module ArchSpec
+  class Error < StandardError
+  end
+
+  class Definition
+  end
+
+  class ComponentSpec
+  end
+end

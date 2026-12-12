@@ -90,7 +90,7 @@ module ArchspecDiagram
         nodes = bucket[:components].map { |component| node(component) }
         nodes << note_node(group, origin ? "project-wide" : "project rules", notes) unless notes.empty?
         next [] if nodes.empty?
-        next nodes.map { "  #{_1}" } unless origin
+        next nodes.map { "  #{_1}" } unless origin && group
 
         ["  subgraph #{group}[\"#{text(origin.label)}\"]", *nodes.map { "    #{_1}" }, "  end"]
       end
@@ -155,7 +155,7 @@ module ArchspecDiagram
     def edge_line(edge)
       arrow = LINKS.fetch(edge.kind)[:arrow]
       target = edge.to.is_a?(Constant) ? @constant_ids.fetch(edge.to) : @component_ids.fetch(edge.to)
-      label = "|\"#{text(edge.label)}\"|" if edge.label
+      label = edge.label ? "|\"#{text(edge.label)}\"|" : ""
       "  #{@component_ids.fetch(edge.from)} #{arrow}#{label} #{target}"
     end
 

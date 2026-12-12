@@ -1,7 +1,16 @@
 require_relative "test_helper"
+require "pathname"
 
 class PublicApiTest < Minitest::Test
   include DiagramHelpers
+
+  def test_a_pathname_can_name_the_file_or_its_directory
+    with_config("component :a, in: 'a.rb'") do |path|
+      expected = ArchspecDiagram.render(path)
+      assert_equal expected, ArchspecDiagram.render(Pathname(path))
+      assert_equal expected, ArchspecDiagram.render(Pathname(path).dirname)
+    end
+  end
 
   def test_internals_are_private_constants
     %i[Options Architecture Clauses Flowchart Document].each do |name|

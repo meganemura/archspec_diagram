@@ -1,9 +1,6 @@
 # The parts of archspec that lib/ calls. archspec ships no signatures; this
 # file is for Steep only, and the gem does not ship it.
 module ArchSpec
-  class Error < StandardError
-  end
-
   class Definition
     attr_accessor base_dir: String
     def rules: () -> Array[untyped]

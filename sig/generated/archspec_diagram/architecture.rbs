@@ -116,8 +116,8 @@ module ArchspecDiagram
       def drawn_as_links_only?: () -> bool
     end
 
-    # : (String path) -> Architecture
-    def self.load: (String path) -> Architecture
+    # : (String | Pathname path) -> Architecture
+    def self.load: (String | Pathname path) -> Architecture
 
     # : (Symbol name) -> Architecture
     def focus: (Symbol name) -> Architecture
