@@ -16,9 +16,9 @@ module ArchspecDiagram
     def self.start: (Array[String] argv, ?out: _Output, ?err: _Output) -> Integer
 
     # : (_Output err, String message) -> Integer
-    def self.usage_error: (_Output err, String message) -> Integer
+    private def self.usage_error: (_Output err, String message) -> Integer
 
     # : (String path, String content) -> void
-    def self.write_atomically: (String path, String content) -> void
+    private def self.write_atomically: (String path, String content) -> void
   end
 end

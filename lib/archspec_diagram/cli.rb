@@ -50,20 +50,23 @@ module ArchspecDiagram
       1
     end
 
-    #: (_Output err, String message) -> Integer
-    def self.usage_error(err, message)
-      err.puts "archspec_diagram: #{message}"
-      2
-    end
+    class << self
+      private
 
-    #: (String path, String content) -> void
-    def self.write_atomically(path, content)
-      temp = "#{path}.tmp-#{Process.pid}"
-      File.write(temp, content)
-      File.rename(temp, path)
-    ensure
-      File.delete(temp) if temp && File.exist?(temp)
+      #: (_Output err, String message) -> Integer
+      def usage_error(err, message)
+        err.puts "archspec_diagram: #{message}"
+        2
+      end
+
+      #: (String path, String content) -> void
+      def write_atomically(path, content)
+        temp = "#{path}.tmp-#{Process.pid}"
+        File.write(temp, content)
+        File.rename(temp, path)
+      ensure
+        File.delete(temp) if temp && File.exist?(temp)
+      end
     end
-    private_class_method :usage_error, :write_atomically
   end
 end
