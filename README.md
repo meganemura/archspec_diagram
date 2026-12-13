@@ -6,7 +6,7 @@ Draw an [Archspec](https://archspecrb.dev) `Archspec.rb` as a Mermaid flowchart:
 gem install archspec_diagram
 ```
 
-Requires Ruby 3.2 or later and archspec 1.1.x.
+Requires Ruby 3.4 or later and archspec 1.1.x.
 
 ## Usage
 

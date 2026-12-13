@@ -1,22 +1,11 @@
 require_relative "test_helper"
-
-# hegeltest needs Ruby 3.4 or later, and this gem supports 3.2. The Gemfile
-# installs it only where it can load, so on an older Ruby these tests skip.
-begin
-  require "hegel"
-rescue LoadError
-  nil
-end
+require "hegel"
 
 class PropertyTest < Minitest::Test
   include DiagramHelpers
-  include Hegel::Syntax::Methods if defined?(Hegel)
+  include Hegel::Syntax::Methods
 
   UNESCAPES = { "amp" => "&", "lt" => "<", "gt" => ">", "quot" => '"', "35" => "#", "96" => "`" }.freeze
-
-  def setup
-    skip "hegeltest needs Ruby 3.4 or later" unless defined?(Hegel)
-  end
 
   # Keyed by the test name, so a local rerun of a failed test (the command
   # bulldogger prints) replays the stored counterexample first instead of
