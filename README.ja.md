@@ -8,7 +8,7 @@
 gem install archspec_diagram
 ```
 
-Ruby 3.2 以降と archspec 1.1.x が必要です。
+Ruby 3.4 以降と archspec 1.1.x が必要です。
 
 ## 使い方
 

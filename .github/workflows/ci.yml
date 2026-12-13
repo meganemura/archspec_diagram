@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ["3.2", "3.3", "3.4", "4.0"]
+        ruby: ["3.4", "4.0"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -37,7 +37,6 @@ jobs:
           persist-credentials: false
       - uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b # v1.321.0
         with:
-          # rbs-inline and Steep need Ruby 3.4 or newer.
           ruby-version: "3.4"
           bundler-cache: true
       - name: Write the signatures from lib/
@@ -66,7 +65,6 @@ jobs:
           persist-credentials: false
       - uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b # v1.321.0
         with:
-          # rbs-inline and Steep need Ruby 3.4 or newer.
           ruby-version: "3.4"
           bundler-cache: true
       - name: Write the signatures from lib/

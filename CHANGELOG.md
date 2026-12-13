@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- The gem needs Ruby 3.4 or later. Ruby 3.2 and 3.3 are no longer supported.
 - The signature of `ArchspecDiagram.render` accepts a `Pathname` for a file or directory, matching Ruby.
 - The gem ships the ArchSpec type names its signatures reference so consumers can load them without the development stubs.
 
