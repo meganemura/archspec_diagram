@@ -6,7 +6,7 @@ gem "rake"
 # bulldogger needs Ruby 4.0. Gemfile.lock is not committed, so each Ruby
 # resolves its own set, and the tests that need bulldogger skip without it.
 group :test do
-  gem "hegeltest", "0.2.0"
+  gem "hegeltest", "0.5.8"
   if RUBY_VERSION >= "4.0"
     gem "bulldogger", "0.3.1"
     gem "debug", "1.11.1"
